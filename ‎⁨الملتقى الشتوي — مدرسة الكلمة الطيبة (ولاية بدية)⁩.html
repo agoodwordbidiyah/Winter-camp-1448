@@ -1,0 +1,1163 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>html{scroll-behavior:smooth}</style>
+<title>الملتقى الشتوي — مدرسة الكلمة الطيبة (ولاية بدية)</title>
+  <meta name="claude:search" content="Arabic registration page for a ten-day winter youth Quran and skills camp (grades 8-9) with a sign-up form, a PIN-protected supervisor panel listing registrants, CSV export and a QR code. Also called winter camp sign-up or summer camp registration form.">
+  <!-- استيراد خط تجوال وكايرو العربي الأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- مكتبة توليد QR Code محلياً -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: {
+              light: '#FBF8F2',
+              base: '#F6EFE2',
+              warm: '#EDE0C9',
+              gold: '#C88A3E',
+              dark: '#9E6826',
+            },
+            oasis: {
+              light: '#E6F0EC',
+              base: '#1F5E4B',
+              dark: '#144134',
+            },
+            winter: {
+              sky: '#4A7C9B',
+              light: '#EBF3F7',
+            },
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'sans-serif'],
+            display: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6EFE2;
+      color: #1F2937;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+    }
+    /* زخرفة هندسية إسلامية خفيفة جداً للخلفية */
+    .islamic-pattern {
+      background-image: radial-gradient(#C88A3E 0.75px, transparent 0.75px), radial-gradient(#1F5E4B 0.75px, #F6EFE2 0.75px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      opacity: 0.06;
+    }
+    .dune-wave {
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+
+<div id="app-root" dir="rtl" lang="ar" class="min-h-screen flex flex-col relative selection:bg-sand-gold selection:text-white">
+  <!-- خلفية زخرفية ناعمة -->
+  <div class="fixed inset-0 islamic-pattern pointer-events-none z-0"></div>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="sticky top-0 z-40 bg-sand-light/95 backdrop-blur-md border-b border-sand-warm shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- شعار وهوية المدرسة -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-oasis-base to-oasis-dark text-white flex items-center justify-center shadow-md shrink-0">
+          <!-- أيقونة مصحف مفتوح -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-lg text-oasis-dark leading-tight">
+            <span data-site="schoolName">مدرسة الكلمة الطيبة</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-sand-dark font-medium flex items-center gap-1">
+            <span><span data-site="location">ولاية بدية</span> • سلطنة عُمان</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- أزرار التنقل السريع -->
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <a href="#register-section" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-oasis-base hover:bg-oasis-dark text-white text-sm font-bold transition shadow-sm">
+          <span>سجّل الآن</span>
+        </a>
+        <button id="toggle-admin-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sand-warm/70 hover:bg-sand-warm text-oasis-dark text-xs sm:text-sm font-bold border border-sand-gold/30 transition">
+          <svg class="w-4 h-4 text-sand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span id="admin-btn-label">لوحة المشرفين</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- نافذة إدخال رمز مرور المشرفين (Modal) -->
+  <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="bg-sand-light rounded-3xl border border-sand-warm shadow-2xl max-w-md w-full p-6 sm:p-7 text-center relative">
+      <div class="w-14 h-14 rounded-2xl bg-oasis-light text-oasis-base flex items-center justify-center mx-auto mb-4">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      </div>
+      <h3 class="font-display font-extrabold text-xl text-oasis-dark mb-1">
+        دخول لوحة المشرفين
+      </h3>
+      <p class="text-xs sm:text-sm text-gray-600 mb-5">
+        أدخل رمز المرور الخاص بإدارة الملتقى<span id="admin-pin-hint" class="hidden"> (أول مرة: الرمز الافتراضي <span class="font-bold text-sand-dark" dir="ltr">2027</span>، غيّره بعد الدخول)</span>
+      </p>
+
+      <form id="admin-pin-form" class="space-y-4">
+        <input
+          type="password"
+          id="admin-pin-input"
+          maxlength="32"
+          autocomplete="off"
+          placeholder="أدخل رمز المرور..."
+          class="w-full px-4 py-3.5 rounded-2xl bg-white border border-sand-warm focus:border-oasis-base focus:ring-2 focus:ring-oasis-base/20 outline-none text-center font-display font-extrabold text-xl tracking-widest text-oasis-dark"
+          dir="ltr"
+        />
+        <p id="admin-pin-error" class="hidden text-xs font-bold text-red-600">
+          رمز المرور غير صحيح، يرجى المحاولة مرة أخرى.
+        </p>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button
+            type="submit"
+            class="flex-1 py-3 px-4 rounded-2xl bg-oasis-base hover:bg-oasis-dark text-white font-bold text-sm shadow transition"
+          >
+            فتح اللوحة
+          </button>
+          <button
+            type="button"
+            id="cancel-pin-btn"
+            class="px-4 py-3 rounded-2xl bg-sand-base hover:bg-sand-warm text-gray-700 font-bold text-sm border border-sand-warm transition"
+          >
+            إلغاء
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي (عرض الزوار وأولياء الأمور) -->
+  <main id="public-view" class="flex-1 relative z-10">
+    <!-- 1. الواجهة الرئيسية (Hero Section) -->
+    <section class="relative pt-8 pb-16 sm:pt-12 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-sand-light rounded-3xl border border-sand-warm shadow-xl overflow-hidden relative">
+          <!-- شريط زخرفي علوي بألوان بدية -->
+          <div class="h-2.5 w-full bg-gradient-to-l from-oasis-base via-sand-gold to-winter-sky"></div>
+
+          <div class="p-6 sm:p-10 md:p-12 text-center relative z-10">
+            <!-- شارة الفئة والأشبال -->
+            <div data-toggle="badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-oasis-light text-oasis-base font-bold text-xs sm:text-sm mb-5 border border-oasis-base/20">
+              <span class="w-2 h-2 rounded-full bg-oasis-base animate-pulse"></span>
+              <span>للأشبال العمانيين • تعليم القرآن الكريم والأنشطة المهارية والتربوية</span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-oasis-dark mb-3 tracking-tight">
+              <span data-site="campTitle">الملتقى الشتوي</span>
+            </h2>
+            <p class="font-display font-bold text-lg sm:text-2xl text-sand-dark mb-6">
+              <span data-site="schoolName">مدرسة الكلمة الطيبة</span> — <span data-site="location">ولاية بدية</span>
+            </p>
+
+            <p data-toggle="description" class="max-w-2xl mx-auto text-gray-700 text-base sm:text-lg leading-relaxed mb-8">
+              <span data-site="description">عشرة أيام حافلة بتلاوة القرآن الكريم وتدبره، وتنمية المهارات القيادية والابتكار، في أجواء شتوية ملهمة تجمع بين الأصالة العمانية وروح التعلّم الممتع.</span>
+            </p>
+
+            <!-- بطاقات المعلومات الأساسية (التواريخ، المدة، الصفوف) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-4xl mx-auto mb-9 text-right">
+              <!-- التاريخ الميلادي -->
+              <div data-toggle="cardGreg" class="bg-sand-base/90 p-4 rounded-2xl border border-sand-warm flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-sand-gold/15 text-sand-dark flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-sand-dark">التاريخ الميلادي</span>
+                  <span class="block text-sm font-extrabold text-gray-900 mt-0.5"><span data-site="gregStart">٦ / ١ / ٢٠٢٧ م</span></span>
+                  <span class="block text-xs font-semibold text-gray-600">إلى <span data-site="gregEnd">١٦ / ١ / ٢٠٢٧ م</span></span>
+                </div>
+              </div>
+
+              <!-- التاريخ الهجري -->
+              <div data-toggle="cardHijri" class="bg-sand-base/90 p-4 rounded-2xl border border-sand-warm flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-oasis-base/15 text-oasis-base flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-oasis-base">التاريخ الهجري</span>
+                  <span class="block text-sm font-extrabold text-gray-900 mt-0.5"><span data-site="hijriStart">٢٧ رجب ١٤٤٨ هـ</span></span>
+                  <span class="block text-xs font-semibold text-gray-600">إلى <span data-site="hijriEnd">٩ شعبان ١٤٤٨ هـ</span></span>
+                </div>
+              </div>
+
+              <!-- المدة -->
+              <div data-toggle="cardDuration" class="bg-sand-base/90 p-4 rounded-2xl border border-sand-warm flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-winter-sky/15 text-winter-sky flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-winter-sky">مدة الملتقى</span>
+                  <span class="block text-base font-extrabold text-gray-900 mt-0.5"><span data-site="duration">عشرة أيام</span></span>
+                  <span class="block text-xs font-semibold text-gray-600">برنامج متكامل</span>
+                </div>
+              </div>
+
+              <!-- الفئة المستهدفة -->
+              <div data-toggle="cardGrades" class="bg-oasis-base text-white p-4 rounded-2xl shadow-md flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-sand-warm">الفئة المستهدفة</span>
+                  <span class="block text-base font-extrabold mt-0.5"><span data-site="grades">الصفوف (٨ - ٩)</span></span>
+                  <span class="block text-xs text-oasis-light">الأشبال العمانيون</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- زر الانتقال للتسجيل -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a href="#register-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-l from-oasis-base to-oasis-dark hover:opacity-95 text-white font-display font-bold text-lg shadow-lg shadow-oasis-base/25 transition transform hover:-translate-y-0.5">
+                <span>بادر بتسجيل ابنك الآن</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <polyline points="19 12 12 19 5 12" />
+                </svg>
+              </a>
+              <a data-toggle="pillars" href="#pillars-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-sand-base hover:bg-sand-warm text-oasis-dark font-bold text-base border border-sand-gold/30 transition">
+                <span>تعرّف على محاور الملتقى</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- رسم كثبان بدية الانسيابية أسفل الواجهة -->
+          <svg class="w-full h-12 sm:h-16 block" viewBox="0 0 1440 100" preserveAspectRatio="none">
+            <path fill="#EDE0C9" fill-opacity="0.65" d="M0,45 C320,95 620,5 980,55 C1200,85 1350,40 1440,30 L1440,100 L0,100 Z"></path>
+            <path fill="#C88A3E" fill-opacity="0.22" d="M0,70 C400,20 820,95 1440,50 L1440,100 L0,100 Z"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. محاور الملتقى وأهدافه -->
+    <section data-toggle="pillars" id="pillars-section" class="py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sand-gold/15 text-sand-dark font-bold text-xs sm:text-sm mb-2">
+            رؤية متكاملة لبناء الشخصية
+          </span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-oasis-dark">
+            محاور الملتقى الشتوي
+          </h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- المحور الأول: القرآن الكريم -->
+          <div data-toggle="pillar1" class="bg-sand-light rounded-3xl p-6 sm:p-7 border border-sand-warm shadow-md hover:shadow-lg transition">
+            <div class="w-14 h-14 rounded-2xl bg-oasis-light text-oasis-base flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <h4 class="font-display font-bold text-xl text-oasis-dark mb-2.5">
+              <span data-site="p1t">تحفيظ وتجويد القرآن الكريم</span>
+            </h4>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+              <span data-site="p1d">حلقات يومية لمراجعة المحفوظ وتصحيح التلاوة وأحكام التجويد بإشراف معلمين متخصصين، مع متابعة فردية تناسب مستوى كل طالب.</span>
+            </p>
+          </div>
+
+          <!-- المحور الثاني: المهارات القيادية والابتكار -->
+          <div data-toggle="pillar2" class="bg-sand-light rounded-3xl p-6 sm:p-7 border border-sand-warm shadow-md hover:shadow-lg transition">
+            <div class="w-14 h-14 rounded-2xl bg-sand-gold/15 text-sand-dark flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+            <h4 class="font-display font-bold text-xl text-oasis-dark mb-2.5">
+              <span data-site="p2t">المهارات القيادية والابتكار</span>
+            </h4>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+              <span data-site="p2d">ورش عمل تطبيقية تفاعلية تعزز الثقة بالنفس، ومهارات الإلقاء والعمل الجماعي، وحل المشكلات بأسلوب يناسب طلاب الصفين الثامن والتاسع.</span>
+            </p>
+          </div>
+
+          <!-- المحور الثالث: الأنشطة الميدانية والرياضية -->
+          <div data-toggle="pillar3" class="bg-sand-light rounded-3xl p-6 sm:p-7 border border-sand-warm shadow-md hover:shadow-lg transition">
+            <div class="w-14 h-14 rounded-2xl bg-winter-light text-winter-sky flex items-center justify-center mb-5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </div>
+            <h4 class="font-display font-bold text-xl text-oasis-dark mb-2.5">
+              <span data-site="p3t">الأنشطة الرياضية والميدانية</span>
+            </h4>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+              <span data-site="p3d">مسابقات رياضية وثقافية ورحلات ميدانية منظمة تستثمر أجواء ولاية بدية الشتوية المعتدلة لتعزيز النشاط البدني وروح الأخوّة.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. استمارة التسجيل الإلكتروني -->
+    <section id="register-section" class="py-10 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-sand-light rounded-3xl border border-sand-warm shadow-xl overflow-hidden">
+          <!-- رأس الاستمارة -->
+          <div class="bg-gradient-to-l from-oasis-base to-oasis-dark text-white p-6 sm:p-8">
+            <div class="flex items-center justify-between flex-wrap gap-3">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-lg bg-white/15 text-sand-warm text-xs font-bold mb-2">
+                  استمارة التسجيل الرسمية
+                </span>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl">
+                  تسجيل طالب في الملتقى الشتوي
+                </h3>
+                <p class="text-oasis-light text-sm mt-1">
+                  يرجى تعبئة البيانات بدقة، وسيتم التواصل مع ولي الأمر لتأكيد القبول.
+                </p>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/15 text-center">
+                <span class="block text-xs text-sand-warm font-bold">الصفوف المتاحة</span>
+                <span class="block font-display font-extrabold text-lg">٨ و ٩ فقط</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- رسالة التأكيد بعد الإرسال (مخفية افتراضياً) -->
+          <div id="success-card" class="hidden p-8 sm:p-10 text-center">
+            <div class="w-20 h-20 rounded-full bg-oasis-light text-oasis-base flex items-center justify-center mx-auto mb-5 shadow-inner">
+              <svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <h4 class="font-display font-extrabold text-2xl sm:text-3xl text-oasis-dark mb-2">
+              تم استلام طلب التسجيل بنجاح!
+            </h4>
+            <p class="text-gray-600 text-base max-w-lg mx-auto mb-6">
+              شكراً لتسجيلكم في <strong class="text-oasis-dark">الملتقى الشتوي بمدرسة الكلمة الطيبة (ولاية بدية)</strong>. تم حفظ بيانات الطالب في سجل الملتقى بنجاح.
+            </p>
+
+            <!-- بطاقة الرقم المرجعي -->
+            <div class="bg-sand-base border-2 border-dashed border-sand-gold rounded-2xl p-5 max-w-md mx-auto mb-7">
+              <span class="block text-xs font-bold text-sand-dark mb-1">رقم التسجيل المرجعي</span>
+              <span id="ref-number-display" class="block font-display font-extrabold text-2xl text-oasis-dark tracking-wider" dir="ltr">
+                WC-2027-001
+              </span>
+              <div class="mt-3 pt-3 border-t border-sand-warm text-sm text-gray-700 space-y-1">
+                <p><strong>اسم الطالب:</strong> <span id="confirm-student-name"></span></p>
+                <p><strong>الصف الدراسي:</strong> <span id="confirm-grade"></span></p>
+                <p><strong>رقم ولي الأمر:</strong> <span id="confirm-phone" dir="ltr"></span></p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button id="copy-confirmation-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sand-gold hover:bg-sand-dark text-white font-bold transition shadow-md">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>نسخ تفاصيل التأكيد</span>
+              </button>
+              <button id="register-another-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-sand-base hover:bg-sand-warm text-oasis-dark font-bold border border-sand-warm transition">
+                <span>تسجيل طالب آخر</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- نموذج إدخال البيانات -->
+          <form id="registration-form" class="p-6 sm:p-8 space-y-6" novalidate>
+            <!-- تنبيه خطأ عام -->
+            <div id="form-error-banner" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center gap-2.5">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span id="form-error-text">يرجى التأكد من تعبئة جميع الحقول الإلزامية بشكل صحيح.</span>
+            </div>
+
+            <!-- اسم الطالب الرباعي -->
+            <div>
+              <label for="studentName" class="block text-sm font-bold text-gray-800 mb-2">
+                اسم الطالب الرباعي والقبيلة <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="studentName"
+                name="studentName"
+                required
+                placeholder="مثال: سالم بن حمد بن سعيد الحجري"
+                class="w-full px-4 py-3.5 rounded-2xl bg-white border border-sand-warm focus:border-oasis-base focus:ring-2 focus:ring-oasis-base/20 outline-none transition text-gray-900"
+              />
+            </div>
+
+            <!-- الصف الدراسي + مستوى الحفظ -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-gray-800 mb-2">
+                  الصف الدراسي <span class="text-red-600">*</span>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="grade" value="الصف الثامن" class="peer sr-only" required />
+                    <div class="p-3.5 rounded-2xl border-2 border-sand-warm bg-white text-center font-bold text-gray-700 peer-checked:border-oasis-base peer-checked:bg-oasis-light peer-checked:text-oasis-dark transition">
+                      الصف الثامن
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="grade" value="الصف التاسع" class="peer sr-only" required />
+                    <div class="p-3.5 rounded-2xl border-2 border-sand-warm bg-white text-center font-bold text-gray-700 peer-checked:border-oasis-base peer-checked:bg-oasis-light peer-checked:text-oasis-dark transition">
+                      الصف التاسع
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div data-toggle="fQuran">
+                <label for="quranLevel" class="block text-sm font-bold text-gray-800 mb-2">
+                  مستوى الحفظ الحالي في القرآن الكريم <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="quranLevel"
+                  name="quranLevel"
+                  required
+                  placeholder="مثال: جزء عمّ، ٣ أجزاء، إلخ"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-sand-warm focus:border-oasis-base focus:ring-2 focus:ring-oasis-base/20 outline-none transition text-gray-900"
+                />
+              </div>
+            </div>
+
+            <!-- القرية / المنطقة في ولاية بدية -->
+            <div data-toggle="fVillage">
+              <label for="village" class="block text-sm font-bold text-gray-800 mb-2">
+                القرية / المنطقة في ولاية بدية <span class="text-red-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="village"
+                name="village"
+                list="bidiyah-villages"
+                required
+                placeholder="اختر أو اكتب اسم القرية (مثال: المنترب، الغبي، الواصل...)"
+                class="w-full px-4 py-3.5 rounded-2xl bg-white border border-sand-warm focus:border-oasis-base focus:ring-2 focus:ring-oasis-base/20 outline-none transition text-gray-900"
+              />
+              <datalist id="bidiyah-villages">
+                <option value="المنترب"></option>
+                <option value="الغبي"></option>
+                <option value="الواصل"></option>
+                <option value="الظاهر"></option>
+                <option value="الراكة"></option>
+                <option value="شاحك"></option>
+                <option value="الحوية"></option>
+                <option value="الجاحس"></option>
+                <option value="الشارق"></option>
+                <option value="هاتوه"></option>
+              </datalist>
+            </div>
+
+            <!-- اسم ولي الأمر + رقم الواتساب -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="guardianName" class="block text-sm font-bold text-gray-800 mb-2">
+                  اسم ولي الأمر <span class="text-red-600">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="guardianName"
+                  name="guardianName"
+                  required
+                  placeholder="الاسم الثلاثي لولي الأمر"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-white border border-sand-warm focus:border-oasis-base focus:ring-2 focus:ring-oasis-base/20 outline-none transition text-gray-900"
+                />
+              </div>
+
+              <div>
+                <label for="guardianPhone" class="block text-sm font-bold text-gray-800 mb-2">
+                  رقم هاتف ولي الأمر (واتساب) <span class="text-red-600">*</span>
+                </label>
+                <div class="relative flex items-center" dir="ltr">
+                  <span class="px-3.5 py-3.5 rounded-l-2xl bg-sand-warm/70 border border-r-0 border-sand-warm text-gray-700 font-bold text-sm">
+                    +968
+                  </span>
+                  <input
+                    type="tel"
+                    id="guardianPhone"
+                    name="guardianPhone"
+                    inputmode="numeric"
+                    maxlength="8"
+                    required
+                    placeholder="9XXXXXXX"
+                    class="w-full px-4 py-3.5 rounded-r-2xl bg-white border border-sand-warm focus:border-oasis-base focus:ring-2 focus:ring-oasis-base/20 outline-none transition text-gray-900 font-semibold tracking-wider"
+                  />
+                </div>
+                <p class="text-xs text-gray-500 mt-1">أدخل 8 أرقام عمانية (تبدأ بـ 9 أو 7).</p>
+              </div>
+            </div>
+
+            <!-- ملاحظات صحية أو خاصة -->
+            <div data-toggle="fNotes">
+              <label for="notes" class="block text-sm font-bold text-gray-800 mb-2">
+                ملاحظات صحية أو خاصة (اختياري)
+              </label>
+              <textarea
+                id="notes"
+                name="notes"
+                rows="3"
+                placeholder="اذكر أي حالة صحية أو حساسية أو ملاحظة تود إبلاغ إدارة الملتقى بها..."
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-sand-warm focus:border-oasis-base focus:ring-2 focus:ring-oasis-base/20 outline-none transition text-gray-900"
+              ></textarea>
+            </div>
+
+            <!-- زر الإرسال -->
+            <div class="pt-2">
+              <button
+                type="submit"
+                id="submit-btn"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-oasis-base to-oasis-dark hover:opacity-95 text-white font-display font-bold text-lg shadow-lg shadow-oasis-base/25 transition flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                <span id="submit-btn-text">إرسال طلب التسجيل</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- لوحة المشرفين ومولد الباركود (مخفية افتراضياً وتُفتح بالزر العلوي) -->
+  <section id="admin-view" class="hidden flex-1 relative z-10 py-8 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <!-- شريط عنوان لوحة المشرفين -->
+      <div class="bg-sand-light rounded-3xl p-6 border border-sand-warm shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display font-extrabold text-2xl text-oasis-dark">
+            لوحة متابعة المسجلين والباركود
+          </h2>
+          <p class="text-sm text-gray-600 mt-1">
+            متابعة حية لطلبات التسجيل وتصديرها بصيغة CSV متوافقة مع Google Sheets و Excel
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="export-csv-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-oasis-base hover:bg-oasis-dark text-white font-bold text-sm shadow transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>تصدير إلى Excel / Google Sheets (CSV)</span>
+          </button>
+          <button id="back-to-public-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sand-base hover:bg-sand-warm text-oasis-dark font-bold text-sm border border-sand-warm transition">
+            <span>قفل اللوحة والعودة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- إعدادات رمز مرور المشرفين -->
+      <div class="bg-sand-light rounded-3xl p-5 sm:p-6 border border-sand-warm shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-oasis-dark flex items-center gap-2">
+            <span>إعدادات رمز مرور المشرفين (PIN)</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+            يمكنك تغيير رمز الدخول للوحة المشرفين في أي وقت، وسيتم قفل اللوحة تلقائياً عند الخروج.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input
+            type="text"
+            id="new-admin-pin-input"
+            maxlength="32"
+            placeholder="رمز جديد (حروف وأرقام، 6 فأكثر)"
+            class="px-4 py-2.5 rounded-xl bg-white border border-sand-warm focus:border-oasis-base outline-none text-sm font-bold text-oasis-dark text-center sm:w-60"
+            dir="ltr"
+          />
+          <button
+            id="save-admin-pin-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-sand-gold hover:bg-sand-dark text-white font-bold text-sm transition shadow-sm whitespace-nowrap"
+          >
+            حفظ الرمز الجديد
+          </button>
+        </div>
+      </div>
+
+      <!-- النشر العام وتعديل الهوية -->
+      <div class="bg-sand-light rounded-3xl p-5 sm:p-6 border border-sand-warm shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-oasis-dark">النشر العام</h3>
+            <p class="text-xs sm:text-sm text-gray-600 mt-0.5">
+              استخدم زر «مشاركة» الخاص بالمنصة في أعلى الشاشة (خارج التصميم) لتحديد من يفتح الرابط، ثم انسخ الرابط والصقه في حقل الباركود أدناه.
+            </p>
+          </div>
+        </div>
+        <hr class="border-sand-warm" />
+        <div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-oasis-dark">هوية الملتقى والبيانات المعروضة للعامة</h3>
+          <p class="text-xs sm:text-sm text-gray-600 mt-0.5 mb-4">عدّل النصوص التي تظهر في الصفحة، ثم اضغط «حفظ التعديلات».</p>
+          <div id="site-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          <div class="flex flex-wrap items-center gap-2.5 mt-5">
+            <button id="save-site-btn" type="button" class="px-5 py-2.5 rounded-xl bg-oasis-base hover:bg-oasis-dark text-white font-bold text-sm shadow transition">حفظ التعديلات</button>
+            <button id="reset-site-btn" type="button" class="px-4 py-2.5 rounded-xl bg-sand-base hover:bg-sand-warm text-oasis-dark font-bold text-sm border border-sand-warm transition">استعادة النصوص الأصلية</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- بطاقات الإحصائيات + مولد QR Code -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- الإحصائيات السريعة -->
+        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-sand-light p-5 rounded-3xl border border-sand-warm shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-bold text-gray-500">إجمالي المسجلين</span>
+            <span id="stat-total" class="font-display font-extrabold text-3xl text-oasis-dark mt-2">0</span>
+            <span class="text-xs text-oasis-base font-medium mt-1">طالب مسجل</span>
+          </div>
+          <div class="bg-sand-light p-5 rounded-3xl border border-sand-warm shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-bold text-gray-500">الصف الثامن</span>
+            <span id="stat-grade8" class="font-display font-extrabold text-3xl text-sand-dark mt-2">0</span>
+            <span class="text-xs text-gray-500 mt-1">طالب</span>
+          </div>
+          <div class="bg-sand-light p-5 rounded-3xl border border-sand-warm shadow-sm flex flex-col justify-between">
+            <span class="text-xs font-bold text-gray-500">الصف التاسع</span>
+            <span id="stat-grade9" class="font-display font-extrabold text-3xl text-winter-sky mt-2">0</span>
+            <span class="text-xs text-gray-500 mt-1">طالب</span>
+          </div>
+        </div>
+
+        <!-- أداة الباركود (QR Code) الجاهز -->
+        <div class="bg-sand-light p-5 rounded-3xl border border-sand-warm shadow-sm flex flex-col sm:flex-row lg:flex-col items-center justify-between gap-4 text-center">
+          <div>
+            <h3 class="font-display font-bold text-base text-oasis-dark">
+              باركود صفحة التسجيل
+            </h3>
+            <p class="text-xs text-gray-600 mt-0.5">
+              الصق رابط الصفحة المنشورة في الحقل ليُولَّد الباركود
+            </p>
+          </div>
+          <input type="url" id="qr-url-input" dir="ltr" placeholder="الصق رابط الصفحة المنشورة هنا" class="w-full px-3 py-2 rounded-xl bg-white border border-sand-warm text-xs text-center outline-none focus:border-oasis-base" />
+          <div id="qrcode-container" class="p-3 bg-white rounded-2xl border border-sand-warm shadow-inner flex items-center justify-center"></div>
+          <button id="download-qr-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-sand-gold hover:bg-sand-dark text-white text-xs font-bold transition shadow-sm">
+            تحميل صورة الباركود (PNG)
+          </button>
+        </div>
+      </div>
+
+      <!-- جدول المسجلين -->
+      <div class="bg-sand-light rounded-3xl border border-sand-warm shadow-md overflow-hidden">
+        <div class="p-5 border-b border-sand-warm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-display font-bold text-lg text-oasis-dark">
+            قائمة الطلاب المسجلين
+          </h3>
+          <input
+            type="text"
+            id="search-registrations"
+            placeholder="بحث باسم الطالب أو القرية أو رقم الهاتف..."
+            class="w-full sm:w-72 px-4 py-2 rounded-xl bg-white border border-sand-warm text-sm focus:border-oasis-base outline-none"
+          />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-sm">
+            <thead class="bg-sand-base text-oasis-dark font-bold border-b border-sand-warm">
+              <tr>
+                <th class="py-3.5 px-4">الرقم المرجعي</th>
+                <th class="py-3.5 px-4">اسم الطالب</th>
+                <th class="py-3.5 px-4">الصف</th>
+                <th class="py-3.5 px-4">مستوى الحفظ</th>
+                <th class="py-3.5 px-4">القرية</th>
+                <th class="py-3.5 px-4">ولي الأمر</th>
+                <th class="py-3.5 px-4">الواتساب</th>
+                <th class="py-3.5 px-4">ملاحظات</th>
+              </tr>
+            </thead>
+            <tbody id="registrations-table-body" class="divide-y divide-sand-warm/60 bg-white">
+              <tr>
+                <td colspan="8" class="py-8 text-center text-gray-500">
+                  جاري تحميل بيانات المسجلين...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تذييل الصفحة -->
+  <footer class="relative z-10 bg-oasis-dark text-sand-base py-6 px-4 text-center text-xs sm:text-sm mt-10">
+    <p class="font-bold"><span data-site="campTitle">الملتقى الشتوي</span> — <span data-site="schoolName">مدرسة الكلمة الطيبة</span> (<span data-site="location">ولاية بدية</span>)</p>
+    <p data-toggle="footerDates" class="text-oasis-light/80 mt-1">من <span data-site="gregStart">٦ / ١ / ٢٠٢٧ م</span> إلى <span data-site="gregEnd">١٦ / ١ / ٢٠٢٧ م</span> • <span data-site="hijriStart">٢٧ رجب ١٤٤٨ هـ</span> إلى <span data-site="hijriEnd">٩ شعبان ١٤٤٨ هـ</span></p>
+  </footer>
+
+  <!-- إشعار منبثق (Toast) بدل alert() -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-oasis-dark text-white text-sm font-bold shadow-xl border border-white/10 transition-all">
+    <span id="toast-message"></span>
+  </div>
+
+  </div>
+<script>
+(function () {
+  var DEFAULT_ADMIN_PIN = '2027';
+    var COLLECTION = 'registrations';
+  var db = null;
+  var allRegistrations = [];
+  var isAdminUnlocked = false;
+  var unsubscribe = null;
+  var lastConfirmationText = '';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var pinHash = null, pinLoaded = false;
+  async function sha(str) {
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('wc2027:' + str));
+    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+  }
+  async function loadPinState() {
+    try {
+      if (!db) await initDb();
+      if (db) {
+        var snap = await db.doc('settings/admin').get();
+        pinHash = snap.exists ? (snap.data().pinHash || null) : null;
+        pinLoaded = true;
+      }
+    } catch (e) { console.warn(e); }
+    $('admin-pin-hint').classList.toggle('hidden', !(pinLoaded && !pinHash));
+  }
+  function showToast(msg) {
+    var t = $('toast-notification');
+    $('toast-message').textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { t.classList.add('hidden'); }, 3200);
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  async function initDb() {
+    try {
+      db = window.claude && window.claude.use ? await window.claude.use('db') : null;
+    } catch (e) { db = null; }
+  }
+
+  function subscribeToRegistrations() {
+    if (!db || unsubscribe) return;
+    var timer = setTimeout(function () {
+      if (!allRegistrations.length) renderMessage('تعذّر تحميل البيانات. تأكد من فتح الصفحة بحساب له صلاحية المحرر.');
+    }, 10000);
+    try {
+      unsubscribe = db.collection(COLLECTION).onSnapshot(function (snap) {
+        clearTimeout(timer);
+        var items = [];
+        snap.docs.forEach(function (d) { items.push(Object.assign({ id: d.id }, d.data())); });
+        items.sort(function (a, b) { return (b.createdAtMs || 0) - (a.createdAtMs || 0); });
+        allRegistrations = items;
+        updateAdminDashboard(items);
+      }, function (err) {
+        clearTimeout(timer);
+        unsubscribe = null;
+        renderMessage('لا تملك صلاحية عرض بيانات المسجلين. تُعرض القائمة لمحرري الصفحة فقط.');
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      renderMessage('تعذّر الاتصال بسجل المسجلين.');
+    }
+  }
+
+  function renderMessage(msg) {
+    $('registrations-table-body').innerHTML = '<tr><td colspan="8" class="py-10 text-center text-gray-500 font-medium">' + escapeHtml(msg) + '</td></tr>';
+  }
+
+  function updateAdminDashboard(list) {
+    $('stat-total').textContent = list.length;
+    $('stat-grade8').textContent = list.filter(function (i) { return i.grade === 'الصف الثامن'; }).length;
+    $('stat-grade9').textContent = list.filter(function (i) { return i.grade === 'الصف التاسع'; }).length;
+    var term = ($('search-registrations').value || '').trim().toLowerCase();
+    var filtered = term ? list.filter(function (i) {
+      return (i.studentName || '').toLowerCase().includes(term) ||
+        (i.village || '').toLowerCase().includes(term) ||
+        (i.guardianPhone || '').includes(term) ||
+        (i.refNumber || '').toLowerCase().includes(term);
+    }) : list;
+    renderTable(filtered);
+  }
+
+  function renderTable(list) {
+    if (!list.length) { renderMessage('لا توجد طلبات تسجيل مسجلة حتى الآن.'); return; }
+    $('registrations-table-body').innerHTML = list.map(function (item) {
+      var gradeCls = item.grade === 'الصف الثامن' ? 'bg-sand-gold/15 text-sand-dark' : 'bg-winter-light text-winter-sky';
+      return '<tr class="hover:bg-sand-base/40 transition">' +
+        '<td class="py-3 px-4 font-bold text-oasis-dark whitespace-nowrap" dir="ltr">' + escapeHtml(item.refNumber || '-') + '</td>' +
+        '<td class="py-3 px-4 font-bold text-gray-900 whitespace-nowrap">' + escapeHtml(item.studentName || '') + '</td>' +
+        '<td class="py-3 px-4 whitespace-nowrap"><span class="px-2.5 py-1 rounded-lg text-xs font-bold ' + gradeCls + '">' + escapeHtml(item.grade || '') + '</span></td>' +
+        '<td class="py-3 px-4 text-gray-700">' + escapeHtml(item.quranLevel || '') + '</td>' +
+        '<td class="py-3 px-4 text-gray-700 whitespace-nowrap">' + escapeHtml(item.village || '') + '</td>' +
+        '<td class="py-3 px-4 text-gray-700 whitespace-nowrap">' + escapeHtml(item.guardianName || '') + '</td>' +
+        '<td class="py-3 px-4 font-semibold text-oasis-base whitespace-nowrap" dir="ltr"><a href="https://wa.me/968' + encodeURIComponent(item.guardianPhone || '') + '" target="_blank" rel="noopener" class="hover:underline">+968 ' + escapeHtml(item.guardianPhone || '') + '</a></td>' +
+        '<td class="py-3 px-4 text-gray-500 max-w-xs truncate">' + escapeHtml(item.notes || '—') + '</td></tr>';
+    }).join('');
+  }
+
+  // ---------- Registration form ----------
+  var form = $('registration-form');
+  var errorBanner = $('form-error-banner');
+  var errorText = $('form-error-text');
+  var submitBtn = $('submit-btn');
+  var submitBtnText = $('submit-btn-text');
+
+  function showError(msg) { errorText.textContent = msg; errorBanner.classList.remove('hidden'); }
+
+  function showSuccess(record, saved) {
+    $('ref-number-display').textContent = record.refNumber;
+    $('confirm-student-name').textContent = record.studentName;
+    $('confirm-grade').textContent = record.grade;
+    $('confirm-phone').textContent = '+968 ' + record.guardianPhone;
+    lastConfirmationText = [
+      'تأكيد تسجيل — الملتقى الشتوي (مدرسة الكلمة الطيبة، ولاية بدية)',
+      'رقم التسجيل: ' + record.refNumber,
+      'اسم الطالب: ' + record.studentName,
+      'الصف: ' + record.grade,
+      'مستوى الحفظ: ' + record.quranLevel,
+      'القرية: ' + record.village,
+      'ولي الأمر: ' + record.guardianName + ' (+968 ' + record.guardianPhone + ')',
+      record.notes ? 'ملاحظات: ' + record.notes : ''
+    ].filter(Boolean).join('\n');
+    var h = $('success-card').querySelector('h4');
+    h.textContent = saved ? 'تم استلام طلب التسجيل بنجاح!' : 'لم يُحفظ الطلب في السجل بعد';
+    form.classList.add('hidden');
+    $('success-card').classList.remove('hidden');
+    $('success-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    errorBanner.classList.add('hidden');
+
+    var studentName = $('studentName').value.trim();
+    var gradeInput = form.querySelector('input[name="grade"]:checked');
+    var quranLevel = $('quranLevel').value.trim();
+    var village = $('village').value.trim();
+    var guardianName = $('guardianName').value.trim();
+    var guardianPhone = $('guardianPhone').value.trim().replace(/\s+/g, '');
+    var notes = $('notes').value.trim();
+
+    if (!studentName || !gradeInput || (!quranLevel && !currentHidden.fQuran) || (!village && !currentHidden.fVillage) || !guardianName || !guardianPhone) {
+      showError('يرجى تعبئة جميع الحقول الإلزامية المشار إليها بعلامة (*).');
+      return;
+    }
+    if (!/^[79][0-9]{7}$/.test(guardianPhone)) {
+      showError('يرجى إدخال رقم هاتف عماني صحيح مكون من 8 أرقام (يبدأ بـ 9 أو 7).');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtnText.textContent = 'جاري حفظ طلب التسجيل...';
+
+    var refNumber = 'WC-2027-' + Math.floor(1000 + Math.random() * 9000);
+    var record = {
+      refNumber: refNumber,
+      registrationDate: new Date().toLocaleDateString('ar-OM'),
+      createdAtMs: Date.now(),
+      studentName: studentName,
+      grade: gradeInput.value,
+      quranLevel: quranLevel,
+      village: village,
+      guardianName: guardianName,
+      guardianPhone: guardianPhone,
+      notes: notes,
+      status: 'قيد المراجعة'
+    };
+
+    var saved = false;
+    try {
+      if (!db) await initDb();
+      if (db) {
+        await db.collection(COLLECTION).doc(refNumber).set(record);
+        saved = true;
+      }
+    } catch (err) {
+      console.error('save failed', err);
+    }
+
+    submitBtn.disabled = false;
+    submitBtnText.textContent = 'إرسال طلب التسجيل';
+
+    if (saved) {
+      showSuccess(record, true);
+    } else {
+      showSuccess(record, false);
+      showToast('تعذّر الحفظ في السجل. انسخ التفاصيل وأرسلها لإدارة الملتقى.');
+    }
+  });
+
+  $('copy-confirmation-btn').addEventListener('click', function () {
+    var done = function () { showToast('تم نسخ تفاصيل التأكيد'); };
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = lastConfirmationText; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { showToast('تعذّر النسخ تلقائياً'); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastConfirmationText).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  $('register-another-btn').addEventListener('click', function () {
+    form.reset();
+    $('success-card').classList.add('hidden');
+    form.classList.remove('hidden');
+    $('register-section').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ---------- Admin ----------
+  var publicView = $('public-view'), adminView = $('admin-view');
+  var adminBtnLabel = $('admin-btn-label');
+  var pinModal = $('admin-pin-modal'), pinForm = $('admin-pin-form');
+  var pinInput = $('admin-pin-input'), pinError = $('admin-pin-error');
+
+  function openPinModal() {
+    loadPinState();
+    pinInput.value = ''; pinError.classList.add('hidden');
+    pinModal.classList.remove('hidden'); pinModal.classList.add('flex');
+    setTimeout(function () { pinInput.focus(); }, 60);
+  }
+  function closePinModal() {
+    pinModal.classList.add('hidden'); pinModal.classList.remove('flex');
+    pinInput.value = ''; pinError.classList.add('hidden');
+  }
+  function showAdminView(show) {
+    if (show) {
+      isAdminUnlocked = true;
+      publicView.classList.add('hidden'); adminView.classList.remove('hidden');
+      adminBtnLabel.textContent = 'قفل اللوحة والعودة';
+      generateQrCode(); subscribeToRegistrations();
+    } else {
+      isAdminUnlocked = false;
+      adminView.classList.add('hidden'); publicView.classList.remove('hidden');
+      adminBtnLabel.textContent = 'لوحة المشرفين';
+    }
+  }
+
+  $('toggle-admin-btn').addEventListener('click', function () {
+    if (!adminView.classList.contains('hidden')) { showAdminView(false); showToast('تم قفل لوحة المشرفين'); return; }
+    if (isAdminUnlocked) showAdminView(true); else openPinModal();
+  });
+  pinForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var entered = pinInput.value.trim();
+    if (!pinLoaded) await loadPinState();
+    var ok = pinHash ? (await sha(entered)) === pinHash : entered === DEFAULT_ADMIN_PIN;
+    if (ok) { closePinModal(); showAdminView(true); showToast('تم فتح لوحة المشرفين بنجاح'); }
+    else { pinError.classList.remove('hidden'); pinInput.select(); }
+  });
+  $('cancel-pin-btn').addEventListener('click', closePinModal);
+  pinModal.addEventListener('click', function (e) { if (e.target === pinModal) closePinModal(); });
+
+  $('save-admin-pin-btn').addEventListener('click', async function () {
+    var inp = $('new-admin-pin-input'); var p = inp.value.trim();
+    if (p.length < 6 || !/\p{L}/u.test(p) || !/\d/.test(p)) { showToast('الرمز يجب أن يضم حروفاً وأرقاماً ولا يقل عن 6 خانات'); return; }
+    try {
+      if (!db) await initDb();
+      if (!db) throw new Error('no db');
+      var h = await sha(p);
+      await db.doc('settings/admin').set({ pinHash: h, updatedAtMs: Date.now() });
+      pinHash = h; pinLoaded = true; inp.value = '';
+      showToast('تم تحديث رمز مرور المشرفين. احتفظ به في مكان آمن');
+    } catch (e) { showToast('تعذّر حفظ الرمز. يلزم حساب بصلاحية مساهم أو محرر'); }
+  });
+  $('back-to-public-btn').addEventListener('click', function () { showAdminView(false); showToast('تم قفل لوحة المشرفين'); });
+  $('search-registrations').addEventListener('input', function () { updateAdminDashboard(allRegistrations); });
+
+  // CSV export through the downloads capability
+  $('export-csv-btn').addEventListener('click', async function () {
+    if (!allRegistrations.length) { showToast('لا توجد بيانات مسجلة لتصديرها حالياً'); return; }
+    var headers = ['رقم التسجيل','تاريخ التسجيل','اسم الطالب الرباعي','الصف الدراسي','مستوى الحفظ الحالي','القرية / المنطقة في بدية','اسم ولي الأمر','رقم هاتف ولي الأمر','ملاحظات صحية أو خاصة','حالة القبول'];
+    var rows = allRegistrations.map(function (r) {
+      return [r.refNumber, r.registrationDate, r.studentName, r.grade, r.quranLevel, r.village, r.guardianName, r.guardianPhone, (r.notes || '').replace(/\n/g, ' '), r.status || 'قيد المراجعة'].map(function (v) { return v || ''; });
+    });
+    var csv = '﻿' + [headers].concat(rows).map(function (row) {
+      return row.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+    }).join('\n');
+    try {
+      var dl = await window.claude.use('downloads');
+      if (!dl) throw new Error('unavailable');
+      await dl.save({ filename: 'registrations-winter-camp.csv', data: new Blob([csv], { type: 'text/csv;charset=utf-8' }) });
+      showToast('تم حفظ ملف البيانات (CSV)');
+    } catch (e) {
+      showToast('تعذّر تنزيل الملف من هذا العرض');
+    }
+  });
+
+  // QR code
+  var qrText = '';
+  function generateQrCode() {
+    var url = ($('qr-url-input').value || '').trim() || window.location.href;
+    if (url === qrText) return;
+    qrText = url;
+    var c = $('qrcode-container'); c.innerHTML = '';
+    new QRCode(c, { text: url, width: 148, height: 148, colorDark: '#144134', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.H });
+  }
+  $('qr-url-input').addEventListener('change', generateQrCode);
+
+  $('download-qr-btn').addEventListener('click', async function () {
+    var canvas = document.querySelector('#qrcode-container canvas');
+    var img = document.querySelector('#qrcode-container img');
+    var dataUrl = canvas ? canvas.toDataURL('image/png') : (img && img.src) || '';
+    if (!dataUrl) { showToast('تعذّر تجهيز صورة الباركود'); return; }
+    try {
+      var dl = await window.claude.use('downloads');
+      if (!dl) throw new Error('unavailable');
+      var blob = await (await fetch(dataUrl)).blob();
+      await dl.save({ filename: 'registration-qr.png', data: blob });
+      showToast('تم حفظ صورة الباركود');
+    } catch (e) { showToast('تعذّر تنزيل الصورة من هذا العرض'); }
+  });
+
+
+  // ---------- Site identity (editable content) ----------
+  var SITE_FIELDS = [
+    ['schoolName', 'اسم المدرسة', 'text'], ['location', 'الولاية / الموقع', 'text'],
+    ['campTitle', 'عنوان الملتقى', 'text'], ['grades', 'الفئة المستهدفة', 'text'],
+    ['gregStart', 'بداية الملتقى (ميلادي)', 'text'], ['gregEnd', 'نهاية الملتقى (ميلادي)', 'text'],
+    ['hijriStart', 'بداية الملتقى (هجري)', 'text'], ['hijriEnd', 'نهاية الملتقى (هجري)', 'text'],
+    ['duration', 'مدة الملتقى', 'text'],
+    ['description', 'وصف الملتقى في الواجهة', 'area'],
+    ['p1t', 'المحور الأول: العنوان', 'text'], ['p1d', 'المحور الأول: الوصف', 'area'],
+    ['p2t', 'المحور الثاني: العنوان', 'text'], ['p2d', 'المحور الثاني: الوصف', 'area'],
+    ['p3t', 'المحور الثالث: العنوان', 'text'], ['p3d', 'المحور الثالث: الوصف', 'area']
+  ];
+  var TOGGLES = [
+    ['badge', 'الشارة أعلى العنوان'], ['description', 'وصف الملتقى'],
+    ['cardGreg', 'بطاقة التاريخ الميلادي'], ['cardHijri', 'بطاقة التاريخ الهجري'],
+    ['cardDuration', 'بطاقة مدة الملتقى'], ['cardGrades', 'بطاقة الفئة المستهدفة'],
+    ['pillars', 'قسم المحاور كاملاً (مع زره)'], ['pillar1', 'المحور الأول'], ['pillar2', 'المحور الثاني'], ['pillar3', 'المحور الثالث'],
+    ['fQuran', 'حقل مستوى الحفظ في الاستمارة'], ['fVillage', 'حقل القرية في الاستمارة'], ['fNotes', 'حقل الملاحظات في الاستمارة'],
+    ['footerDates', 'التواريخ في أسفل الصفحة']
+  ];
+  var currentHidden = {};
+  var siteDefaults = {};
+  function captureDefaults() {
+    SITE_FIELDS.forEach(function (f) {
+      var el = document.querySelector('[data-site="' + f[0] + '"]');
+      siteDefaults[f[0]] = el ? el.textContent : '';
+    });
+  }
+  function applySite(cfg) {
+    SITE_FIELDS.forEach(function (f) {
+      var v = cfg && typeof cfg[f[0]] === 'string' && cfg[f[0]].trim() ? cfg[f[0]].trim() : siteDefaults[f[0]];
+      document.querySelectorAll('[data-site="' + f[0] + '"]').forEach(function (el) { el.textContent = v; });
+    });
+    currentHidden = (cfg && cfg.hidden && typeof cfg.hidden === 'object') ? cfg.hidden : {};
+    TOGGLES.forEach(function (t) {
+      document.querySelectorAll('[data-toggle="' + t[0] + '"]').forEach(function (el) { el.hidden = !!currentHidden[t[0]]; });
+    });
+  }
+  function buildSiteEditor() {
+    var box = $('site-editor'); box.innerHTML = '';
+    SITE_FIELDS.forEach(function (f) {
+      var wrap = document.createElement('div');
+      if (f[2] === 'area') wrap.className = 'sm:col-span-2';
+      var label = document.createElement('label');
+      label.className = 'block text-xs font-bold text-gray-700 mb-1.5';
+      label.htmlFor = 'site-f-' + f[0]; label.textContent = f[1];
+      var input = document.createElement(f[2] === 'area' ? 'textarea' : 'input');
+      if (f[2] === 'area') input.rows = 3; else input.type = 'text';
+      input.id = 'site-f-' + f[0];
+      input.className = 'w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand-warm focus:border-oasis-base outline-none text-sm text-gray-900';
+      var cur = document.querySelector('[data-site="' + f[0] + '"]');
+      input.value = cur ? cur.textContent : '';
+      wrap.appendChild(label); wrap.appendChild(input); box.appendChild(wrap);
+    });
+    var tbox = document.createElement('div');
+    tbox.className = 'sm:col-span-2 mt-2';
+    tbox.innerHTML = '<h4 class="font-display font-bold text-sm text-oasis-dark mb-2">إظهار البنود للعامة (أزل العلامة لإخفاء البند)</h4><div id="toggle-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>';
+    box.appendChild(tbox);
+    var list = tbox.querySelector('#toggle-list');
+    TOGGLES.forEach(function (t) {
+      var l = document.createElement('label');
+      l.className = 'flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white border border-sand-warm text-sm font-semibold text-gray-800 cursor-pointer';
+      var c = document.createElement('input');
+      c.type = 'checkbox'; c.id = 'site-t-' + t[0]; c.checked = !currentHidden[t[0]];
+      c.className = 'w-4 h-4 accent-emerald-700';
+      var sp = document.createElement('span'); sp.textContent = t[1];
+      l.appendChild(c); l.appendChild(sp); list.appendChild(l);
+    });
+  }
+  function subscribeSite() {
+    if (!db) return;
+    try {
+      db.doc('settings/site').onSnapshot(function (snap) {
+        applySite(snap.exists ? snap.data() : null);
+        if (!adminView.classList.contains('hidden')) buildSiteEditor();
+      }, function () {});
+    } catch (e) {}
+  }
+  $('save-site-btn').addEventListener('click', async function () {
+    var cfg = {};
+    SITE_FIELDS.forEach(function (f) { cfg[f[0]] = $('site-f-' + f[0]).value.trim(); });
+    cfg.hidden = {};
+    TOGGLES.forEach(function (t) { if (!$('site-t-' + t[0]).checked) cfg.hidden[t[0]] = true; });
+    try {
+      if (!db) await initDb();
+      if (!db) throw new Error('no db');
+      await db.doc('settings/site').set(cfg);
+      applySite(cfg); showToast('تم حفظ التعديلات وتحديث الصفحة');
+    } catch (e) { showToast('تعذّر الحفظ. يلزم حساب بصلاحية مساهم أو محرر'); }
+  });
+  $('reset-site-btn').addEventListener('click', async function () {
+    try {
+      if (!db) await initDb();
+      if (!db) throw new Error('no db');
+      await db.doc('settings/site').delete();
+      applySite(null); buildSiteEditor(); showToast('تمت استعادة النصوص الأصلية');
+    } catch (e) { showToast('تعذّرت الاستعادة. يلزم حساب بصلاحية مساهم أو محرر'); }
+  });
+
+  captureDefaults();
+  buildSiteEditor();
+  initDb().then(subscribeSite);
+})();
+</script>
+
+</body></html>
